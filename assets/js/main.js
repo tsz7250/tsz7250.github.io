@@ -683,18 +683,18 @@ document.addEventListener('DOMContentLoaded', () => {
       github: 'https://github.com/tsz7250/n8n-launcher'
     },
     {
-      id: 'ezoe-work_scraper',
-      title: 'ezoe-work_scraper',
+      id: 'book-scraper',
+      title: 'book-scraper',
       category: 'personal',
       badge: '個人專案',
-      date: '2025-03',
-      topics: ["爬蟲自動化"],
-      techStack: ["Python", "BeautifulSoup", "Pandoc"],
-      tags: ["爬蟲自動化", "Python", "BeautifulSoup", "Pandoc"],
-      longDesc: '這是一個針對 ezoe.work 網站的文章爬蟲工具，可以批次抓取文章並輸出為格式化的 DOCX 與 PDF 檔案。主要功能包括：<ul><li><strong>批次爬取</strong>：從 urls.txt 或指定 txt 檔案讀取 URL，每篇產生獨立的 Markdown 檔案（書名_篇數.md）。</li><li><strong>合併轉換</strong>：依書名自動合併多篇 Markdown，轉成一本完整的 DOCX 檔案，可設定行距、標題樣式等格式。</li><li><strong>簡轉繁與 PDF</strong>：程式會將 DOCX 以 Microsoft Word 進行簡體轉繁體，並轉成 PDF 檔案。需在 Windows 環境且已安裝 Microsoft Word，否則會略過此步驟。</li><li><strong>一鍵流程</strong>：執行 main.py 可依序完成「爬取 → 轉 DOCX/PDF」的完整流程。</li></ul>技術上使用 Python 開發，整合 BeautifulSoup 進行網頁解析、pypandoc 進行 Markdown 轉 DOCX、pywin32 進行 Word 自動化操作（簡轉繁與 PDF 轉換）。',
-      tech: 'Python, Scrapy',
-      image: './assets/img/portfolio/ezoe-work_scraper.png',
-      github: 'https://github.com/tsz7250/ezoe-work_scraper'
+      date: '2026-02',
+      topics: ["個人開發"],
+      techStack: ["Python"],
+      tags: ["個人開發", "Python"],
+      longDesc: '針對書報網站抓取文章，並輸出為格式化的 DOCX 與 PDF。<br><br>想要深入暸解更多，請點擊下方按鈕前往 GitHub 倉庫參閱程式碼與專案細節。',
+      tech: 'Python',
+      image: './assets/img/portfolio/default.svg',
+      github: 'https://github.com/tsz7250/book-scraper'
     },
     {
       id: 'Coursio',
