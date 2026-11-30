@@ -7,9 +7,21 @@ import subprocess
 # ---------------------------------------------------------
 # 0. 標籤詞彙表（新增專案時優先沿用，避免 facet 標籤數量爆炸）
 # ---------------------------------------------------------
-# 應用類型 topics（每專案 ≤ 2 個）：
-#   網頁應用、桌面應用、瀏覽器擴充、爬蟲自動化、機器人 / Bot、AI / LLM、
-#   資料視覺化、演算法 / 數學、硬體 / 底層、DevOps、軟體工程、多媒體工具
+# 應用類型 topics（每專案 ≤ 2 個），新增詞彙須先徵詢使用者並同步更新 AGENTS.md
+ALLOWED_TOPICS = (
+    "網頁應用",
+    "桌面應用",
+    "瀏覽器擴充",
+    "爬蟲自動化",
+    "機器人 / Bot",
+    "AI / LLM",
+    "資料視覺化",
+    "演算法 / 數學",
+    "硬體 / 底層",
+    "DevOps",
+    "軟體工程",
+    "多媒體工具",
+)
 # 技術 tech（每專案 ≤ 3 個）：主語言 + 核心框架 + 至多一個關鍵套件 / API
 #   新專案優先選既有標籤；只出現一次的標籤應檢討是否併入既有類型。
 # 「精選」為手動標記：在專案加上 "featured": True。
@@ -43,8 +55,8 @@ METADATA_OVERRIDES = {
         "topics": ["爬蟲自動化", "桌面應用"],
         "tech": ["Python", "Flet"],
         "meta": "Python",
-        "desc": "元智大學自動選課機器人，針對 Windows 環境進行 Fork 優化版。",
-        "longDesc": "這是一個針對元智大學選課系統開發的自動化工具，基於原始 yzuCourseBot 進行 fork 並針對 Windows 環境進行深度優化。主要改進包括：<ul><li>更新套件相容性以支援 Python 3.12。</li><li>修正 Windows 平台的依賴問題。</li><li>提供完整的 Windows 安裝指南。</li><li>優化執行穩定性。</li><li>新增可執行檔降低使用門檻。</li></ul>專案提供兩種執行方式：使用 Flet 框架開發的 GUI 圖形介面版本，以及傳統的命令列版本。驗證碼識別使用 CNN 模型進行 OCR 識別。我還使用 PyInstaller 將程式打包成 .exe 執行檔，並建立了自動化建置流程。這個專案幫助許多同學在選課期間節省了大量時間。"
+        "desc": "元智大學自動選課機器人 Fork 優化版，支援 Windows、macOS、Android 與 iOS。",
+        "longDesc": "這是一個針對元智大學選課系統開發的自動化工具，基於原始 yzuCourseBot 進行 fork 並針對 Windows、macOS、Android 與 iOS 環境進行優化與整合。主要改進包括：<ul><li>更新套件相容性以支援 Python 3.12。</li><li>修正各平台的依賴與打包問題。</li><li>提供完整的 Windows、macOS、Android 與 iOS 安裝與使用指南。</li><li>優化跨平台執行穩定性。</li><li>提供預編譯執行檔（exe/app/apk/ipa）降低使用門檻。</li></ul>專案提供兩種執行方式：使用 Flet 框架開發的 GUI 圖形介面版本，以及傳統的命令列版本。驗證碼識別使用 CNN 模型（.onnx）進行 OCR 識別。我使用 PyInstaller 等工具將程式打包成各平台執行檔，並建立了自動化建置流程。這個專案幫助許多同學在選課期間節省了大量時間。"
     },
     "add-subtitles-extended": {
         "title": "add-subtitles-extended",
@@ -56,7 +68,7 @@ METADATA_OVERRIDES = {
         "tech": ["JavaScript", "Web Ext", "OpenCC"],
         "meta": "JavaScript (Web Ext)",
         "desc": "Firefox/Chrome 雙平台瀏覽器字幕插件擴充版，支援線上搜尋字幕與簡繁自動轉換。",
-        "longDesc": "這是一個支援 Firefox 與 Chrome 的瀏覽器擴充套件，基於原始 add-subtitles 進行修復及優化。主要功能是為網頁上的任何 video 元素新增外部字幕檔案。我新增了多項功能：<ul><li>支援 ASS/SSA 字幕格式（原本只支援 SRT、VTT）。</li><li>內建線上字幕搜尋（OpenSubtitles、Shooter/assrt、SubHD），可自動偵測標題並依語言篩選，支援設定 API Key（SubHD 無需 Key）。</li><li>支援 ZIP / 7z / RAR 壓縮檔中的字幕。</li><li>使用 OpenCC-JS 實現自動簡體中文轉繁體中文。</li><li>支援 Chrome 與 Firefox 雙瀏覽器（webpack 建置，並提供 watch 開發模式）。</li><li>修復全螢幕播放功能並改善外觀設計。</li></ul>"
+        "longDesc": "這是一個支援 Firefox 與 Chrome 的瀏覽器擴充套件，基於原始 add-subtitles 進行修復及優化。主要功能是為網頁上的任何 video 元素新增外部字幕檔案。我新增了多項功能：<ul><li>支援 ASS/SSA 字幕格式（原本只支援 SRT、VTT）。</li><li>內建線上字幕搜尋（OpenSubtitles、Shooter/assrt、SubHD），可自動偵測標題並依語言篩選，支援設定 API Key（SubHD 無需 Key）。</li><li>支援 ZIP / 7z / RAR 壓縮檔中的字幕，提供壓縮包選檔與下載快取。</li><li>使用 OpenCC-JS 實現自動簡體中文轉繁體中文。</li><li>支援 Chrome 與 Firefox 雙瀏覽器（webpack 建置，並提供 watch 開發模式），已上架 Firefox Add-ons。</li><li>相容播放器原生全螢幕（DOM 疊層／原生文字軌雙模式自動切換，保留原站控制列），並於新版分頁面板提供外部字幕顯示開關。</li></ul>"
     },
     "Coursio": {
         "title": "Coursio",
@@ -80,16 +92,16 @@ METADATA_OVERRIDES = {
         "desc": "Windows 的 n8n Docker 容器圖形化管理工具，支援一鍵啟動、自動配置、備份與還原。",
         "longDesc": "這是一個專為 Windows 系統設計的 n8n Docker 容器管理工具，提供簡單易用的圖形化選單介面來管理 n8n 工作流程自動化平台。主要功能包括：<ul><li><strong>一鍵啟動</strong>：自動檢查並啟動 Docker，無需手動配置。</li><li><strong>自動配置</strong>：首次使用時自動建立 docker-compose.yml 配置檔。</li><li><strong>資料備份</strong>：一鍵備份 n8n 工作流程和 PostgreSQL 資料庫。</li><li><strong>資料還原</strong>：輕鬆還原先前備份的資料。</li><li><strong>重新安裝</strong>：快速重新安裝並可選擇保留資料。</li></ul>工具使用 Batch 腳本開發，整合 Docker Compose 來管理容器生命週期。腳本會自動檢查 Docker Desktop 運行狀態，提供友好的錯誤提示，並在服務就緒後自動開啟瀏覽器。"
     },
-    "ezoe-work_scraper": {
-        "title": "ezoe-work_scraper",
+    "book-scraper": {
+        "title": "book-scraper",
         "category": "personal",
         "badge": "個人專案",
         "date": "2025-03",
-        "topics": ["爬蟲自動化"],
-        "tech": ["Python", "BeautifulSoup", "Pandoc"],
-        "meta": "Python, Scrapy",
+        "topics": ["爬蟲自動化", "網頁應用"],
+        "tech": ["Python", "OpenCC"],
+        "meta": "Python, Gradio, OpenCC, BeautifulSoup, Pandoc",
         "desc": "書籍抓取與格式化匯出工具，支援批量爬取、簡繁轉換並合成為 DOCX/PDF。",
-        "longDesc": "這是一個針對 ezoe.work 網站的文章爬蟲工具，可以批次抓取文章並輸出為格式化的 DOCX 與 PDF 檔案。主要功能包括：<ul><li><strong>批次爬取</strong>：從 urls.txt 或指定 txt 檔案讀取 URL，每篇產生獨立的 Markdown 檔案（書名_篇數.md）。</li><li><strong>合併轉換</strong>：依書名自動合併多篇 Markdown，轉成一本完整的 DOCX 檔案，可設定行距、標題樣式等格式。</li><li><strong>簡轉繁與 PDF</strong>：程式會將 DOCX 以 Microsoft Word 進行簡體轉繁體，並轉成 PDF 檔案。需在 Windows 環境且已安裝 Microsoft Word，否則會略過此步驟。</li><li><strong>一鍵流程</strong>：執行 main.py 可依序完成「爬取 → 轉 DOCX/PDF」的完整流程。</li></ul>技術上使用 Python 開發，整合 BeautifulSoup 進行網頁解析、pypandoc 進行 Markdown 轉 DOCX、pywin32 進行 Word 自動化操作（簡轉繁與 PDF 轉換）。"
+        "longDesc": "這是一個針對書報網站的文章爬蟲工具，可批次抓取文章、進行語境式簡轉繁並輸出為格式化的 DOCX 與含書籤 PDF 檔案，同時提供免安裝網頁版與桌面 CLI。主要功能包括：<ul><li><strong>免安裝網頁版</strong>：提供 Gradio 網頁介面（Hugging Face Spaces 公開上線），三步完成貼上網址、設定範圍與轉檔下載。</li><li><strong>批次爬取與雙層目錄探測</strong>：自動辨識單冊與多冊書籍，從網址清單批次產生 Markdown 檔案。</li><li><strong>語境式簡轉繁與排版</strong>：以 OpenCC 詞庫為基準、BertCC 依上下文裁定多義字；統一思源宋體排版並產生 PDF 目錄書籤。</li><li><strong>跨平台 PDF 引擎</strong>：優先使用 LibreOffice 輸出 PDF，Windows 未安裝時自動退回 Microsoft Word COM。</li><li><strong>一鍵流程</strong>：桌面版提供 start.bat 互動介面與 main.py 批次流程。</li></ul>技術上使用 Python 開發，整合 BeautifulSoup 進行網頁解析、OpenCC 與 BertCC 進行簡轉繁、pypandoc 進行 Markdown 轉 DOCX，並以 LibreOffice／Word COM 輸出 PDF。"
     },
     "bible-tracker": {
         "title": "bible-tracker",
@@ -283,7 +295,7 @@ MOCK_DATA = [
                 {"name": "add-subtitles-extended", "url": "https://github.com/tsz7250/add-subtitles-extended", "description": None, "primaryLanguage": {"name": "JavaScript"}},
                 {"name": "Coursio", "url": "https://github.com/tsz7250/Coursio", "description": None, "primaryLanguage": {"name": "JavaScript"}},
                 {"name": "n8n-launcher", "url": "https://github.com/tsz7250/n8n-launcher", "description": None, "primaryLanguage": {"name": "Batchfile"}},
-                {"name": "ezoe-work_scraper", "url": "https://github.com/tsz7250/ezoe-work_scraper", "description": None, "primaryLanguage": {"name": "Python"}},
+                {"name": "book-scraper", "url": "https://github.com/tsz7250/book-scraper", "description": None, "primaryLanguage": {"name": "Python"}},
                 {"name": "bible-tracker", "url": "https://github.com/tsz7250/bible-tracker", "description": None, "primaryLanguage": {"name": "TypeScript"}},
                 {"name": "Netflix-Ratings", "url": "https://github.com/tsz7250/Netflix-Ratings", "description": None, "primaryLanguage": {"name": "TypeScript"}}
             ]
@@ -467,10 +479,14 @@ def derive_updated(item, override, date_str):
     return date_str
 
 
-def check_tag_limits(name, topics, tech):
-    """標籤超量提醒（只警告不截斷），維持 facet 標籤數量可控。"""
+def check_tag_limits(name, topics, tech, check_allowed_topics=False):
+    """標籤超量與白名單提醒（只警告不截斷），維持 facet 標籤數量可控。"""
     if len(topics) > 2:
         print(f"[警告] {name} 應用類型 {len(topics)} 個（上限 2）：{topics}")
+    if check_allowed_topics:
+        unknown = [t for t in topics if t not in ALLOWED_TOPICS]
+        if unknown:
+            print(f"[警告] {name} 包含未收錄的應用類型：{unknown}（允許詞彙見 ALLOWED_TOPICS）")
     if len(tech) > 3:
         print(f"[警告] {name} 技術標籤 {len(tech)} 個（上限 3）：{tech}")
 
@@ -498,7 +514,6 @@ def generate_trip_cards_html(items, base_dir="", fork_dates=None, extension_name
         updated_str = derive_updated(item, override, date_str)
         topics = override.get("topics", ["個人開發" if category == "personal" else "課程專案"])
         tech = override.get("tech", [item.get("primaryLanguage", {}).get("name") if item.get("primaryLanguage") else "GitHub"])
-        check_tag_limits(name, topics, tech)
         desc = override.get("desc_html", override.get("desc", item.get("description") or ""))
         
         topics_str = ",".join(topics)
@@ -564,7 +579,6 @@ def generate_js_projects_content(all_items, base_dir="", fork_dates=None, extens
         date_str = derive_date(item, override, fork_dates)
         topics = override.get("topics", ["個人開發" if category == "personal" else "課程專案"])
         tech = override.get("tech", [item.get("primaryLanguage", {}).get("name") if item.get("primaryLanguage") else "GitHub"])
-        check_tag_limits(name, topics, tech)
         tags = override.get("tags", topics + tech)
         
         topics_js = json.dumps(topics, ensure_ascii=False)
@@ -758,6 +772,15 @@ def main():
         fork_dates = fetch_fork_start_dates(username, token, fork_names)
     else:
         fork_dates = {}
+
+    # 0. 統一檢查所有專案的標籤上限與白名單（避免 HTML/JS 重複列印警告）
+    for item in all_projects:
+        name = item["name"]
+        override = METADATA_OVERRIDES.get(name, {})
+        category = override.get("category", "personal")
+        topics = override.get("topics", ["個人開發" if category == "personal" else "課程專案"])
+        tech = override.get("tech", [item.get("primaryLanguage", {}).get("name") if item.get("primaryLanguage") else "GitHub"])
+        check_tag_limits(name, topics, tech, check_allowed_topics="topics" in override)
 
     # 1. 更新 index.html 中的專案清單
     trip_cards_html = generate_trip_cards_html(all_projects, base_dir, fork_dates, extension_names)

@@ -27,4 +27,4 @@ tsz7250.github.io/
 
 ## 📄 授權條款
 
-本專案採用 [MIT License](LICENSE) 授權。
+© 2026 tsz7250. All rights reserved.
